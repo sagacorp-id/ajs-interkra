@@ -216,6 +216,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 <symbol id="i-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
 <symbol id="i-store" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 4.6 9.9 2.4a2 2 0 0 0-1.8 0L3.6 4.7A1 1 0 0 0 3 5.6v14a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.2a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9v-14a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0Z"/><path d="M15 5.8v15"/><path d="M9 2.8v15"/></symbol>
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4.5 4H16a2 2 0 0 0-1.5 3.3c.6.7.2 2.7-2.5 2.7Z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="11" cy="7" r="1.2"/><circle cx="15.5" cy="8" r="1.2"/></symbol>
@@ -379,6 +380,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .more[open] .chev{transform:rotate(180deg)}
 .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .cgrid .full{grid-column:1/-1}
+.cgrid .c2{grid-column:span 2}
+@container (max-width:560px){.cgrid .c2{grid-column:auto}}
 @container (max-width:560px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .lk{display:flex;gap:12px;align-items:center;margin-top:12px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 6px 20px rgba(23,71,166,.1);transform-origin:50% 0;animation:lkin var(--m3) var(--eo)}
 @keyframes lkin{from{opacity:0;transform:translateY(-6px) scale(.98)}}
@@ -493,6 +496,23 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
       </div>
     </fieldset>
 
+    <details class="grp more" id="adjBox">
+      <summary><span><b>Diskon, pembulatan, atau harga kesepakatan</b><small id="adjSum">Opsional · hitungan awal tetap tercatat</small></span><svg class="i chev" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <fieldset class="adjf">
+        <legend class="sr">Jenis penyesuaian</legend>
+        <div class="segs" id="adjSeg">
+          <label><input type="radio" name="adj" value=""><span>Tanpa</span></label>
+          <label><input type="radio" name="adj" value="diskon"><span>Diskon</span></label>
+          <label><input type="radio" name="adj" value="bulat"><span>Pembulatan</span></label>
+          <label><input type="radio" name="adj" value="sepakat"><span>Kesepakatan</span></label>
+        </div>
+      </fieldset>
+      <div class="adjv" id="adjDiskonW" hidden><label class="lb" for="adjDisc">Besar diskon <small>tulis 10% atau 5.000</small></label><input id="adjDisc" inputmode="decimal" placeholder="Contoh: 10% atau 5.000" aria-describedby="adjInfo"></div>
+      <div class="adjv" id="adjBulatW" hidden><label class="lb" for="adjKel">Bulatkan ke bawah, kelipatan</label><select id="adjKel" aria-describedby="adjInfo"><option value="1000">Rp 1.000</option><option value="5000">Rp 5.000</option><option value="10000">Rp 10.000</option></select></div>
+      <div class="adjv" id="adjDealW" hidden><label class="lb" for="adjDeal">Harga yang disepakati</label><div class="rpw"><span aria-hidden="true">Rp</span><input id="adjDeal" inputmode="numeric" placeholder="0" aria-describedby="adjInfo"></div></div>
+      <p class="hint" id="adjInfo"></p>
+    </details>
+
     <div class="grp" id="fBelanja">
       <label class="lb" for="belanja">Nilai belanja <small>wajib untuk antar barang</small></label>
       <div class="rpw"><span aria-hidden="true">Rp</span><input id="belanja" inputmode="numeric" placeholder="0" aria-describedby="belInfo"></div>
@@ -522,10 +542,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     <details class="grp more" id="cust">
       <summary><span><b>Data customer &amp; barang</b><small>Opsional · untuk pesan WhatsApp, data driver, dan log</small></span><svg class="i chev" aria-hidden="true"><use href="#i-down"/></svg></summary>
       <div class="cgrid">
-        <div><label class="lb" for="sapaan">Sapaan</label><select id="sapaan"><option>Kak</option><option>Pak</option><option>Bu</option></select></div>
-        <div><label class="lb" for="nama">Nama customer</label><input id="nama"></div>
+        <div class="c2"><label class="lb" for="nama">Sapaan &amp; nama customer</label><input id="nama" autocomplete="off" placeholder="Contoh: Pak Dika, Bu Rina, Kak Sari" aria-describedby="namaInfo"><p class="hint" id="namaInfo">Pak, Bu, Kak, Mas, atau Mbak di depan nama dipakai otomatis di pesan WhatsApp.</p></div>
         <div><label class="lb" for="waNo">No. WA / telp</label><input id="waNo" type="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890"></div>
-        <div class="full"><label class="lb" for="alamat">Alamat lengkap</label><textarea id="alamat" rows="2"></textarea></div>
+        <div class="full"><label class="lb" for="alamat">Alamat lengkap</label><textarea id="alamat" rows="3" aria-describedby="alamatInfo" placeholder="Terisi otomatis dari lokasi Maps"></textarea><p class="hint" id="alamatInfo">Terisi otomatis dari lokasi Maps. Tambahkan patokan (ancer-ancer), warna rumah, atau nomor gang.</p></div>
         <div class="full"><label class="lb" for="barang" id="lbBarang">Unit (seri laptop/printer)</label><input id="barang"></div>
         <div class="full"><label class="lb" for="catatan">Catatan khusus</label><input id="catatan"></div>
         <label class="chk full" id="fNota"><input type="checkbox" id="nota">Nota dan surat jalan sudah disiapkan</label>
@@ -573,6 +592,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .swap{animation:swap var(--m3) var(--eo)}
 @keyframes swap{from{opacity:0;transform:translateY(4px)}}
 .cl{margin-top:8px;font-weight:500}
+.adjl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px;font-size:15px}
+.adjl s{color:var(--tkm);font-weight:600}
+.adjl .chip{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--pill);color:var(--pillink);animation:pick 350ms var(--spring)}
+.adjf{margin-top:12px}.adjv{margin-top:12px}
+#adjSeg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:479.98px){#adjSeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tk .why{font-size:14px;color:var(--tkm);margin-top:4px}
 .busy{margin-top:8px;font-size:14px;font-weight:600;color:var(--tkacc)}
 .gs{margin-top:16px;padding-top:16px;border-top:1px solid var(--tkl)}
@@ -641,6 +666,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
     </div>
     <div class="scale" aria-hidden="true"><div class="rail"><span class="s0">0 km</span><div class="s5w"><span>5 km · batas gratis</span></div><span class="se" id="scEnd">10 km</span></div></div>
     <p class="lbl" id="tkLbl">Biaya jemput</p>
+    <p class="adjl num" id="adjL" hidden><s id="adjOld"></s><span class="chip" id="adjChip"></span></p>
     <p class="total num" id="total">—</p>
     <p class="cl num" id="calcLine"></p>
     <p class="why" id="tkRute" hidden></p>
@@ -692,7 +718,50 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .lv{padding-block:32px 64px}
 .lh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 .lh h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+.lvw{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+#lvSeg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:220px}
 .dnav{display:flex;gap:8px;align-items:flex-end}
+.msum{display:grid;gap:16px;margin-top:24px;animation:vin var(--m4) var(--eo)}
+.mst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mst>div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+.mst small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.mst b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+.mst .hl b{background-image:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mbd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mbd>div{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.mbd h4{font-size:14px;margin-bottom:4px}
+.mbd table{width:100%;border-collapse:collapse;font-size:14px}
+.mbd td{padding:6px 0;border-top:1px solid var(--line)}.mbd td+td{text-align:right;white-space:nowrap;padding-left:8px}
+@media (max-width:767.98px){.mst b{font-size:20px}.mst{grid-template-columns:repeat(2,minmax(0,1fr))}.mbd{grid-template-columns:minmax(0,1fr)}}
+.dayh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:16px;padding:10px 0 6px;border-bottom:2px solid var(--blue);font-size:16px}
+.dayh small{font-size:13px;color:var(--mut);font-weight:500}
+.ll>.dayh:first-child{margin-top:0}
+#printArea{display:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ html,body{background:#fff!important;color:#111!important}
+ body>*:not(#printArea),body::before,body::after{display:none!important}
+ #printArea{display:block;font:10pt/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#111}
+ #printArea *{animation:none!important}
+}
+.pr-h{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:2px solid #163f9e}
+.pr-h svg{width:44px;height:44px}
+.pr-h h1{font-size:16pt;margin:0}.pr-h p{margin:0;color:#444}
+.pr-meta{display:flex;justify-content:space-between;margin:10px 0;color:#333}
+.pr-s{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.pr-s div{border:1px solid #ccd;border-radius:6px;padding:6px 8px}.pr-s small{display:block;color:#555;font-size:8pt}.pr-s b{font-size:12pt}
+.pr-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+#printArea table{width:100%;border-collapse:collapse}
+#printArea th,#printArea td{border:1px solid #bbc;padding:4px 5px;text-align:left;vertical-align:top}
+#printArea th{background:#eef2fb;font-size:8.5pt}
+#printArea td.r,#printArea th.r{text-align:right;white-space:nowrap}
+#printArea td.nw{white-space:nowrap}
+#printArea thead{display:table-header-group}
+#printArea tr{break-inside:avoid}
+#printArea h2{font-size:11pt;margin:12px 0 4px}
+.pr-tt{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px;text-align:center}
+.pr-tt div{padding-top:56px;border-bottom:1px solid #333}
+.pr-f{margin-top:16px;font-size:8pt;color:#666;text-align:center}
 .dnav .ib{width:48px;height:48px}
 .dnav .lb{font-size:14px;margin-bottom:4px}
 .dnav input{width:auto;min-width:176px}
@@ -747,12 +816,24 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
  <div class="wrap lv">
   <div class="lh">
     <div><h2 id="t-log" tabindex="-1">Log pengiriman</h2><p class="hint" id="logSrc"></p></div>
-    <div class="dnav">
-      <button type="button" class="ib tip" id="dPrev" aria-label="Lihat hari sebelumnya" data-tip="Hari sebelumnya"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
-      <div><label class="lb" for="logDate">Tanggal</label><input type="date" id="logDate"></div>
-      <button type="button" class="ib tip" id="dNext" aria-label="Lihat hari berikutnya" data-tip="Hari berikutnya" data-tipalign="end"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <div class="lvw">
+      <fieldset class="segs" id="lvSeg"><legend class="sr">Tampilan log</legend>
+        <label><input type="radio" name="lv" value="hari" checked><span>Harian</span></label>
+        <label><input type="radio" name="lv" value="bulan"><span>Bulanan</span></label>
+      </fieldset>
+      <div class="dnav" id="navHari">
+        <button type="button" class="ib tip" id="dPrev" aria-label="Lihat hari sebelumnya" data-tip="Hari sebelumnya"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <div><label class="lb" for="logDate">Tanggal</label><input type="date" id="logDate"></div>
+        <button type="button" class="ib tip" id="dNext" aria-label="Lihat hari berikutnya" data-tip="Hari berikutnya" data-tipalign="end"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="dnav" id="navBulan" hidden>
+        <button type="button" class="ib tip" id="mPrev" aria-label="Lihat bulan sebelumnya" data-tip="Bulan sebelumnya"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <div><label class="lb" for="logMonth">Bulan</label><input type="month" id="logMonth"></div>
+        <button type="button" class="ib tip" id="mNext" aria-label="Lihat bulan berikutnya" data-tip="Bulan berikutnya" data-tipalign="end"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
     </div>
   </div>
+  <div class="msum" id="mSum" hidden></div>
   <div class="fbar">
     <fieldset class="filt stc" id="filt">
       <legend>Saring status</legend>
@@ -764,12 +845,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
         <label data-s="Sukses"><input type="radio" name="fst" value="Sukses"><span>Sukses <b id="c-Sukses">0</b></span></label>
       </div>
     </fieldset>
-    <p class="ongkir"><span>Total ongkir hari ini, selain yang gagal</span><b class="num" id="sRp">Rp 0</b></p>
+    <p class="ongkir"><span id="sRpL">Total ongkir hari ini, selain yang gagal</span><b class="num" id="sRp">Rp 0</b></p>
   </div>
   <div class="ll" id="logList"></div>
   <div class="la">
     <button type="button" class="btn pri" id="btnRekap"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Salin rekap untuk admin</span></button>
     <a class="btn sec" id="btnRekapWa" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Kirim rekap via WhatsApp</a>
+    <button type="button" class="btn sec" id="btnPdf"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span>Cetak / simpan PDF</span></button>
   </div>
   <p class="hint">SOP poin 8: log diserahkan ke admin setiap akhir hari kerja.</p>
  </div>
@@ -1030,6 +1112,7 @@ dialog.vdlg.closing{animation:dOut var(--m2) var(--ei) forwards}
     <p class="hint">Pilihan tema dan animasi tersimpan di perangkat ini saja.</p>
   </div>
 </dialog>
+<div id="printArea" aria-hidden="true"></div>
 <div class="mbar off" id="mbar">
   <div class="t"><b id="mbTotal" class="num">—</b><span id="mbSub"></span></div>
   <a class="btn out sm" href="#tk" id="mbGo">Lihat rincian</a>
@@ -1098,7 +1181,7 @@ dialog.vdlg.closing{animation:dOut var(--m2) var(--ei) forwards}
 
 /* ===== KONFIGURASI (satu sumber angka untuk semua staf) ===== */
 const CFG = {
-  versi: '1.6',
+  versi: '1.7',
   webUrl: 'https://sagacorp-id.github.io/ajs-interkra/', // isi dengan URL /exec versi web Apps Script agar tombol "Buka versi web" muncul di pratinjau
   tarifPerKm: 5000,
   cadanganBbm: 0.1, // cadangan anggaran BBM untuk macet / putar balik (10%)
@@ -1163,7 +1246,7 @@ const hav = (a, b) => { const R = 6371, r = x => x * Math.PI / 180; const dLa = 
 function setOff(el, off) { el.classList.toggle('off', off); }
 
 /* ===== state ===== */
-const DEF = { layanan: 'jemput', cabang: 'KRA', lokasi: '', km: '', arah: '1', belanja: '', kendaraan: 'beat', bbmP: 'biosolar', opsi: 'semua', sapaan: 'Kak', nama: '', waNo: '', alamat: '', barang: '', catatan: '', nota: false, jadwal: '', jdManual: false, autoKm: '', autoMenit: 0, ruteIdx: 0, ruteNama: '', lokNama: '', lokAlamat: '' };
+const DEF = { layanan: 'jemput', cabang: 'KRA', lokasi: '', km: '', arah: '1', belanja: '', kendaraan: 'beat', bbmP: 'biosolar', opsi: 'semua', sapaan: 'Kak', nama: '', waNo: '', alamat: '', barang: '', catatan: '', nota: false, jadwal: '', jdManual: false, autoKm: '', autoMenit: 0, ruteIdx: 0, ruteNama: '', lokNama: '', lokAlamat: '', adj: '', adjDisc: '', adjKel: '5000', adjDeal: '', alamatAuto: '' };
 const CONTOH = { lokasi: '-7.5667, 110.9139', km: '6,5' };
 let S = { ...DEF };
 let contoh = false;
@@ -1254,6 +1337,21 @@ function hitung() {
     else why = belanja ? `Berbayar: belanja di bawah ${rp(CFG.minBelanja)}.` : `Isi nilai belanja. Gratis jika minimal ${rp(CFG.minBelanja)}.`;
   }
   if (gratis) biaya = 0;
+  // penyesuaian opsional: diskon, pembulatan, atau harga kesepakatan (hitungan awal tetap disimpan)
+  const awal = biaya; let adjTxt = '';
+  if (ok && !gratis && S.adj) {
+    if (S.adj === 'diskon') {
+      const t = String(S.adjDisc || '').trim();
+      if (/%$/.test(t)) { const pct = Math.min(100, parseFloat(t.replace(',', '.')) || 0); if (pct > 0) { biaya = Math.max(0, Math.round(awal * (1 - pct / 100) / 100) * 100); adjTxt = `Diskon ${String(pct).replace('.', ',')}%`; } }
+      else { const n = parseRp(t); if (n > 0) { biaya = Math.max(0, awal - n); adjTxt = `Diskon ${rp(n)}`; } }
+    } else if (S.adj === 'bulat') {
+      const k = +S.adjKel || 5000, b = Math.floor(awal / k) * k;
+      if (b > 0 && b !== awal) { biaya = b; adjTxt = `Dibulatkan ke ${rp(b)}`; }
+    } else if (S.adj === 'sepakat') {
+      const n = parseRp(S.adjDeal); if (n > 0 && n !== awal) { biaya = n; adjTxt = 'Harga kesepakatan'; }
+    }
+  }
+  const potong = awal - biaya;
   const gs = (S.layanan === 'jemput' && ok && !dalam) ? { motor: gsEst('motor', kmR), mobil: gsEst('mobil', kmR) } : null;
   const veh = CFG.kendaraan[S.kendaraan] || CFG.kendaraan.beat;
   let bbm = null;
@@ -1262,13 +1360,14 @@ function hitung() {
     const lt1 = kmR / veh.kml, lt2 = lt1 * 2;
     bbm = { harga, kml: veh.kml, ganti: !!veh.ganti, km1: kmR, lt1, rp1: up(lt1 * harga), jarak: kmR * 2, lt: lt2, rp: up(lt2 * harga), siap: up(lt2 * harga * (1 + CFG.cadanganBbm)) };
   }
-  return { ok, kmR, trip, tarif, biaya, gratis, minimal, why, gs, bbm, belanja, dalam };
+  return { ok, kmR, trip, tarif, biaya, awal, potong, adjTxt, gratis, minimal, why, gs, bbm, belanja, dalam };
 }
 function calcLine(R) {
   if (!R.ok) return 'Isi jarak dari Google Maps.';
   if (R.gratis) return `${kmT(R.kmR)} km, masih dalam radius gratis ${CFG.gratisKm} km`;
   let s = `${kmT(R.kmR)} km${R.trip === 2 ? ' × 2 (PP)' : ''} × ${rp(CFG.tarifPerKm)} = ${rp(R.tarif)}`;
   if (R.minimal) s += ` → minimal ${rp(CFG.minAntar)}`;
+  if (R.adjTxt) s += ` → ${R.adjTxt.toLowerCase()} ${rp(R.biaya)}`;
   return s;
 }
 function jadwalAuto() {
@@ -1369,6 +1468,10 @@ function renderTicket(R, cab, J) {
   el.classList.toggle('free', R.gratis);
   $('#tkLbl').textContent = S.layanan === 'barang' ? 'Ongkir' : S.layanan === 'antar' ? 'Biaya antar' : (R.ok && !R.dalam ? 'Biaya dijemput tim toko' : 'Biaya jemput');
   $('#calcLine').textContent = calcLine(R);
+  const aL = $('#adjL');
+  aL.hidden = !(R.ok && !R.gratis && R.adjTxt);
+  if (!aL.hidden) { $('#adjOld').textContent = rp(R.awal); $('#adjChip').textContent = R.potong > 0 ? `${R.adjTxt} · hemat ${rp(R.potong)}` : R.adjTxt; }
+  renderAdj(R);
   const tr = $('#tkRute');
   tr.hidden = !(R.ok && isAuto());
   if (!tr.hidden) tr.textContent = `${S.lokNama ? 'Ke ' + S.lokNama + ' · ' : ''}${S.ruteNama}${S.autoMenit ? ' · ±' + S.autoMenit + ' menit' : ''}`;
@@ -1406,6 +1509,18 @@ function renderTicket(R, cab, J) {
   $('#mbTotal').textContent = tot;
   $('#mbSub').textContent = R.ok ? `${kmT(R.kmR)} km · ${LAY[S.layanan]}` : LAY[S.layanan];
 }
+function renderAdj(R) {
+  ['diskon', 'bulat', 'sepakat'].forEach(m => { $('#adj' + { diskon: 'Diskon', bulat: 'Bulat', sepakat: 'Deal' }[m] + 'W').hidden = S.adj !== m; });
+  const r = document.querySelector(`input[name=adj][value="${S.adj || ''}"]`); if (r && !r.checked) r.checked = true;
+  let t;
+  if (!R.ok) t = 'Isi jarak dulu.';
+  else if (R.gratis) t = 'Perjalanan ini gratis, penyesuaian tidak dipakai.';
+  else if (!S.adj) t = `Harga normal ${rp(R.awal)}.`;
+  else if (R.adjTxt) t = `Harga normal ${rp(R.awal)} → dibayar ${rp(R.biaya)}${R.potong > 0 ? ` (hemat ${rp(R.potong)})` : ''}. Hitungan awal tetap tercatat di log.`;
+  else t = S.adj === 'bulat' ? `Harga ${rp(R.awal)} sudah pas di kelipatan ini.` : 'Isi nilainya untuk melihat harga akhir.';
+  $('#adjInfo').textContent = t;
+  $('#adjSum').textContent = R.ok && !R.gratis && R.adjTxt ? `${R.adjTxt} · ${rp(R.awal)} → ${rp(R.biaya)}` : 'Opsional · hitungan awal tetap tercatat';
+}
 function isAuto() { return !!(S.autoKm && S.autoKm === S.km); }
 function countTo(el, a, b) {
   cancelAnimationFrame(el._raf);
@@ -1432,8 +1547,8 @@ function announce(msg) { clearTimeout(annT); annT = setTimeout(() => { $('#live'
 /* ===== form ↔ state ===== */
 function fillForm() {
   bbmVeh = '';
-  ['layanan', 'cabang', 'arah', 'kendaraan', 'opsi'].forEach(n => { const r = document.querySelector(`input[name="${n}"][value="${S[n]}"]`); if (r) r.checked = true; });
-  ['lokasi', 'km', 'belanja', 'sapaan', 'nama', 'waNo', 'alamat', 'barang', 'catatan'].forEach(id => { const e = document.getElementById(id); if (e) e.value = S[id] == null ? '' : S[id]; });
+  ['layanan', 'cabang', 'arah', 'kendaraan', 'opsi', 'adj'].forEach(n => { const r = document.querySelector(`input[name="${n}"][value="${S[n] || ''}"]`); if (r) r.checked = true; });
+  ['lokasi', 'km', 'belanja', 'nama', 'waNo', 'alamat', 'barang', 'catatan', 'adjDisc', 'adjKel', 'adjDeal'].forEach(id => { const e = document.getElementById(id); if (e) e.value = S[id] == null ? '' : S[id]; });
   $('#nota').checked = !!S.nota;
   $('#jadwal').value = jadwal().iso;
 }
@@ -1445,6 +1560,8 @@ function onField(e) {
   const k = t.type === 'radio' ? t.name : t.id;
   if (!(k in DEF)) return;
   let v = t.type === 'checkbox' ? t.checked : t.value;
+  if (k === 'adjDeal') { const n = parseRp(v); v = n ? n.toLocaleString('id-ID') : ''; if (t.value !== v) t.value = v; }
+  if (k === 'alamat') S.alamatAuto = S.alamatAuto && v === S.alamatAuto ? S.alamatAuto : '';
   if (k === 'belanja') { const n = parseRp(v); v = n ? n.toLocaleString('id-ID') : ''; if (t.value !== v) t.value = v; }
   if (k === 'jadwal') { if (!v) return; S.jdManual = true; }
   if (k === 'km') kmBad = false;
@@ -1455,7 +1572,12 @@ function onField(e) {
   if (k === 'lokasi') { S.lokNama = ''; S.lokAlamat = ''; if (isAuto()) { S.autoKm = ''; } }
   saveDraft();
   render();
-  if (k === 'lokasi') cariLokasi(pasted ? 0 : 1100);
+  if (k === 'lokasi') {
+    const pl = parseLoc(v);
+    if (!GAS && pl.type === 'alamat') isiAlamat(pl.text);
+    if (!String(v).trim() && S.alamatAuto && S.alamat === S.alamatAuto) { S.alamat = ''; S.alamatAuto = ''; $('#alamat').value = ''; saveDraft(); }
+    cariLokasi(pasted ? 0 : 1100);
+  }
   else if (k === 'cabang' && S.lokasi.trim()) cariLokasi(0);
   pasted = false;
 }
@@ -1483,7 +1605,7 @@ $('#jdAuto').addEventListener('click', () => { S.jdManual = false; S.jadwal = ''
 $('#btnRute').addEventListener('click', e => { if ($('#btnRute').classList.contains('off')) { e.preventDefault(); toast('Tempel lokasi customer dulu, lalu buka rutenya.'); $('#lokasi').focus(); } });
 $('#btnReset').addEventListener('click', () => {
   const prev = { ...S };
-  S = { ...S, lokasi: '', km: '', belanja: '', nama: '', waNo: '', alamat: '', barang: '', catatan: '', nota: false, jadwal: '', jdManual: false, autoKm: '', autoMenit: 0, ruteIdx: 0, ruteNama: '', lokNama: '', lokAlamat: '' };
+  S = { ...S, lokasi: '', km: '', belanja: '', nama: '', waNo: '', alamat: '', barang: '', catatan: '', nota: false, jadwal: '', jdManual: false, autoKm: '', autoMenit: 0, ruteIdx: 0, ruteNama: '', lokNama: '', lokAlamat: '', adj: '', adjDisc: '', adjDeal: '', alamatAuto: '' };
   contoh = false; kmBad = false; fillForm(); cariLokasi(0); saveDraft(); render();
   $('#lokasi').focus();
   toast('Form dikosongkan.', { label: 'Urungkan', fn: () => { S = prev; fillForm(); cariLokasi(0); saveDraft(); render(); } });
@@ -1514,8 +1636,18 @@ function cariLokasi(delay, force) {
     } else { LK.err = (r && r.msg) || 'Lokasi belum terbaca.'; render(); }
   }, delay || 0);
 }
+function isiAlamat(txt) {
+  txt = String(txt || '').trim();
+  if (!txt) return;
+  const cur = String(S.alamat || '').trim();
+  if (cur && cur !== S.alamatAuto) return; // sudah diubah staf, jangan ditimpa
+  S.alamat = txt; S.alamatAuto = txt;
+  const el = $('#alamat'); if (el && document.activeElement !== el) el.value = txt;
+  saveDraft();
+}
 function pickRute(i, first) {
   const d = LK.data; if (!d || !d.rute[i]) return;
+  if (first) isiAlamat([d.nama, d.alamat].filter(Boolean).join(', '));
   const rt = d.rute[i];
   S.ruteIdx = i; S.ruteNama = rt.ringkas; S.lokNama = d.nama; S.lokAlamat = d.alamat;
   S.km = kmT(rt.km); S.autoKm = S.km; S.autoMenit = rt.menit; kmBad = false;
@@ -1583,14 +1715,24 @@ $('#btnAuto').addEventListener('click', () => cariLokasi(0, true));
 
 /* ===== pesan WhatsApp ===== */
 function salam() { const h = new Date().getHours(); return h < 4 ? 'Selamat malam' : h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam'; }
-const sapaL = () => ({ Kak: 'Kakak', Pak: 'Bapak', Bu: 'Ibu' }[S.sapaan] || 'Kakak');
-const sapa = () => S.sapaan || 'Kak';
+/* "Pak Dika" -> sapaan Pak + nama Dika. Tanpa sapaan di depan: Kak. */
+const SAPA = [[/^(bapak|pak|bpk|bp)\.?\s+/i, 'Pak'], [/^(ibu|bu)\.?\s+/i, 'Bu'], [/^(kakak|kak|ka)\.?\s+/i, 'Kak'], [/^mas\.?\s+/i, 'Mas'], [/^(mbak|mba)\.?\s+/i, 'Mbak']];
+function namaSapa() {
+  const t = String(S.nama || '').trim().replace(/\s+/g, ' ');
+  for (const [re, s] of SAPA) { const m = t.match(re); if (m) return { s, n: t.slice(m[0].length).trim() }; }
+  if (/^(bapak|pak|ibu|bu|kak|kakak|mas|mbak)$/i.test(t)) return { s: SAPA.find(([re]) => re.test(t + ' '))[1], n: '' };
+  return { s: 'Kak', n: t };
+}
+const sapa = () => namaSapa().s;
+const sapaL = () => ({ Kak: 'Kakak', Pak: 'Bapak', Bu: 'Ibu', Mas: 'Mas', Mbak: 'Mbak' }[sapa()] || 'Kakak');
+const hargaWA = R => R.adjTxt ? `*_${rp(R.biaya)}_* (${R.potong > 0 ? `~${rp(R.awal)}~ ` : ''}${R.adjTxt.toLowerCase()})` : `*_${rp(R.biaya)}_*`;
 const toko = () => 'Internasional Komputer ' + (CFG.cabang[S.cabang] || CFG.cabang.KRA).nama;
 const ttd = () => `Salam hormat,\n${S.layanan === 'barang' ? 'Tim' : 'Teknisi'} ${toko()}`;
 const jadwalTxt = () => `${hariTgl(jadwal().iso)}, pukul ${jamOps()} WIB`;
 function msgBiaya(R) {
   const s = sapa(), sl = sapaL();
-  const L = [`${salam()} ${s}${S.nama.trim() ? ' ' + S.nama.trim() : ''},`, ''];
+  const nm = namaSapa().n;
+  const L = [`${salam()} ${s}${nm ? ' ' + nm : ''},`, ''];
   const jarak = `±${kmT(R.kmR)} km (rute Google Maps dari toko)`;
   const rinci = `${kmT(R.kmR)} km${R.trip === 2 ? ' × 2 (PP)' : ''} × ${rp(CFG.tarifPerKm)}`;
   if (S.layanan === 'jemput') {
@@ -1606,12 +1748,12 @@ function msgBiaya(R) {
         `- GoSend Motor : estimasi ± *_${rp(R.gs.motor)}_*`, `- GoSend Mobil : estimasi ± *_${rp(R.gs.mobil)}_*`,
         `- Alamat tujuan : ${toko()}`, `  ${(CFG.cabang[S.cabang] || CFG.cabang.KRA).maps}`,
         '_Harga final mengikuti aplikasi Gojek. Untuk printer atau unit besar, pilih GoSend Mobil. Mohon unit dikemas aman._', '');
-      if (tk) L.push(`*${g && tk ? n++ + '. ' : ''}Dijemput tim kami*`, `- Biaya jemput : *_${rp(R.biaya)}_* (${rinci})`, `- Jadwal : ${jadwalTxt()}`, '');
+      if (tk) L.push(`*${g && tk ? n++ + '. ' : ''}Dijemput tim kami*`, `- Biaya jemput : ${hargaWA(R)}${R.adjTxt ? '' : ` (${rinci})`}`, `- Jadwal : ${jadwalTxt()}`, '');
       L.push(g && tk ? `Silakan dipilih ya ${s}, nanti kami bantu atur selanjutnya. 😊` : `Mohon konfirmasinya ya ${s}, nanti kami bantu atur selanjutnya. 😊`);
     }
   } else if (S.layanan === 'antar') {
     L.push(`Unit servis ${sl} sudah siap kami antar kembali. Berikut rinciannya :`, '',
-      '*Rincian Antar Unit :*', `- Jarak : ${jarak}`, `- Biaya antar : *_${rp(R.biaya)}_* (${R.minimal ? 'tarif minimal' : rinci})`, `- Jadwal : ${jadwalTxt()}`, '',
+      '*Rincian Antar Unit :*', `- Jarak : ${jarak}`, `- Biaya antar : ${hargaWA(R)}${R.adjTxt ? '' : ` (${R.minimal ? 'tarif minimal' : rinci})`}`, `- Jadwal : ${jadwalTxt()}`, '',
       `Mohon konfirmasi persetujuan biayanya ya ${s}, setelah itu pengantaran segera kami jadwalkan. 🙏`);
   } else {
     if (R.gratis) {
@@ -1619,7 +1761,7 @@ function msgBiaya(R) {
         '*Rincian Pengiriman :*', `- Jarak : ${jarak}`, '- Ongkir : *GRATIS*', `- Jadwal : ${jadwalTxt()}`);
     } else {
       L.push(`Terima kasih sudah berbelanja di ${toko()}. Berikut rincian ongkir pengiriman pesanan ${sl} :`, '',
-        '*Rincian Pengiriman :*', `- Jarak : ${jarak}`, `- Ongkir : *_${rp(R.biaya)}_* (${rinci})`,
+        '*Rincian Pengiriman :*', `- Jarak : ${jarak}`, `- Ongkir : ${hargaWA(R)}${R.adjTxt ? '' : ` (${rinci})`}`,
         `- Keterangan : ${!R.dalam ? `jarak lebih dari ${CFG.gratisKm} km` : `belanja di bawah ${rp(CFG.minBelanja)}`}`, `- Jadwal : ${jadwalTxt()}`, '',
         `Mohon konfirmasi persetujuan ongkirnya ya ${s}, setelah itu pengiriman segera kami jadwalkan. 🙏`);
     }
@@ -1659,6 +1801,7 @@ function msgData(R) {
     S.layanan === 'barang' ? `Nota & Surat Jalan : ${S.nota ? 'Sudah' : '*BELUM*'}` : null, '',
     `Jarak : ${R.ok ? '±' + kmT(R.kmR) + ' km' : '-'}`,
     `Biaya : ${!R.ok ? '-' : R.gratis ? 'GRATIS' : rp(R.biaya) + ' (' + (R.trip === 2 ? 'PP' : 'sekali jalan') + ')'}`,
+    R.ok && R.adjTxt ? `Harga normal : ${rp(R.awal)} · ${R.adjTxt}` : null,
     `Kendaraan : ${v.nama} (${v.jenis})`,
     `BBM : ${CFG.bbmNama[S.bbmP] || '-'}`,
     R.bbm ? `Perkiraan BBM : sekali jalan ±${ltT(R.bbm.lt1)} L (${rp(R.bbm.rp1)}) · PP ±${ltT(R.bbm.lt)} L (${rp(R.bbm.rp)})` : null,
@@ -1785,16 +1928,22 @@ function toast(msg, act) {
 function hideToast() { $('#toast').classList.remove('on'); }
 
 /* ===== log pengiriman ===== */
-const LOG = { mode: GAS ? 'sheet' : 'lokal', db: null, unsub: null, remote: [], loading: false, stale: false, date: ymd(new Date()), timer: 0, filter: 'semua' };
+const LOG = { mode: GAS ? 'sheet' : 'lokal', db: null, unsub: null, remote: [], loading: false, stale: false, date: ymd(new Date()), month: ymd(new Date()).slice(0, 7), view: 'hari', timer: 0, filter: 'semua' };
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const blnTxt = ym => { const [y, m] = String(ym).split('-').map(Number); return `${BULAN[(m || 1) - 1]} ${y}`; };
 const localAll = () => lsGet('ajs.log.v1', []);
 const localSave = a => lsSet('ajs.log.v1', a);
 const colPath = iso => `log/${iso.slice(0, 7)}/items`;
 const clean = e => { const o = { ...e }; delete o.src; return o; };
 function entriesFor(iso) {
-  const loc = localAll().filter(e => e.tanggal === iso).map(e => ({ ...e, src: 'lokal' }));
-  const rem = LOG.mode === 'lokal' ? [] : LOG.remote;
-  return [...rem, ...loc].sort((a, b) => String(a.jam).localeCompare(String(b.jam)) || String(a.id).localeCompare(String(b.id)));
+  const bulan = iso.length === 7;
+  const hit = e => bulan ? String(e.tanggal).slice(0, 7) === iso : e.tanggal === iso;
+  const loc = localAll().filter(hit).map(e => ({ ...e, src: 'lokal' }));
+  const rem = LOG.mode === 'lokal' ? [] : LOG.remote.filter(hit);
+  return [...rem, ...loc].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)) || String(a.jam).localeCompare(String(b.jam)) || String(a.id).localeCompare(String(b.id)));
 }
+const curKey = () => LOG.view === 'bulan' ? LOG.month : LOG.date;
+const curEntries = () => entriesFor(curKey());
 function srcText() {
   let t = LOG.mode === 'sheet' ? 'Tersimpan di Google Sheet, terbaca oleh semua staf.'
     : LOG.mode === 'db' ? 'Tersimpan bersama untuk semua staf yang membuka aplikasi ini.'
@@ -1807,10 +1956,11 @@ function subLog() {
   LOG.remote = []; LOG.loading = true; LOG.stale = false; renderLog();
   clearTimeout(LOG.timer);
   LOG.timer = setTimeout(() => { if (LOG.loading) { LOG.loading = false; LOG.stale = true; renderLog(); } }, 10000);
-  const iso = LOG.date;
+  const iso = curKey();
   try {
-    LOG.unsub = LOG.db.collection(colPath(iso)).where('tanggal', '==', iso).onSnapshot(snap => {
-      if (iso !== LOG.date) return;
+    const col = LOG.db.collection(colPath(iso.length === 7 ? iso + '-01' : iso));
+    LOG.unsub = (iso.length === 7 ? col : col.where('tanggal', '==', iso)).onSnapshot(snap => {
+      if (iso !== curKey()) return;
       LOG.remote = snap.docs.map(d => ({ ...d.data(), id: d.id, src: 'db' }));
       if (!snap.metadata.fromCache) { LOG.loading = false; LOG.stale = false; clearTimeout(LOG.timer); }
       else if (snap.docs.length) LOG.loading = false;
@@ -1820,8 +1970,12 @@ function subLog() {
 }
 async function loadSheet() {
   LOG.loading = true; renderLog();
-  try { const list = await gas('ajsLogList', LOG.date); LOG.remote = (list || []).map(x => ({ ...x, src: 'sheet' })); LOG.stale = false; }
-  catch (e) { LOG.stale = true; }
+  const key = curKey();
+  try {
+    const list = key.length === 7 ? await gas('ajsLogMonth', key) : await gas('ajsLogList', key);
+    if (key !== curKey()) return;
+    LOG.remote = (list || []).map(x => ({ ...x, src: 'sheet' })); LOG.stale = false;
+  } catch (e) { LOG.stale = true; }
   LOG.loading = false; renderLog();
 }
 function reloadLog() { if (LOG.mode === 'db') subLog(); else if (LOG.mode === 'sheet') loadSheet(); else renderLog(); }
@@ -1866,7 +2020,7 @@ function updRow(r, e) {
   const veh = CFG.kendaraan[e.kendaraan];
   r.querySelector('[data-f=jam]').textContent = e.jam || '--.--';
   r.querySelector('[data-f=cust]').textContent = `${e.customer || 'Tanpa nama'} · ${LAY[e.layanan] || ''}`;
-  r.querySelector('[data-f=l2]').textContent = [e.driver ? 'Driver ' + e.driver : 'Driver belum diisi', veh ? veh.nama + (e.bbmJenis ? ' (' + (CFG.bbmNama[e.bbmJenis] || e.bbmJenis) + ')' : '') : '', e.tujuan ? 'ke ' + e.tujuan : '', e.km ? kmT(e.km) + ' km' + (e.pp ? ' PP' : '') : '', e.gratis ? 'Gratis' : rp(e.biaya || 0)].filter(Boolean).join(' · ');
+  r.querySelector('[data-f=l2]').textContent = [e.driver ? 'Driver ' + e.driver : 'Driver belum diisi', veh ? veh.nama + (e.bbmJenis ? ' (' + (CFG.bbmNama[e.bbmJenis] || e.bbmJenis) + ')' : '') : '', e.tujuan ? 'ke ' + e.tujuan : '', e.km ? kmT(e.km) + ' km' + (e.pp ? ' PP' : '') : '', e.gratis ? 'Gratis' : rp(e.biaya || 0) + (e.penyesuaian ? ` (${e.penyesuaian}, normal ${rp(e.biayaAwal || 0)})` : '')].filter(Boolean).join(' · ');
   r.querySelector('[data-f=l3]').textContent = [e.nominal ? 'Nominal ' + rp(e.nominal) : '', e.gratis ? '' : (e.disetujui ? 'Biaya disetujui customer' : 'Biaya belum dikonfirmasi'), e.bbm ? 'Ganti BBM ' + rp(e.bbm) : '', e.src === 'lokal' && LOG.mode !== 'lokal' ? 'Tersimpan di perangkat ini' : '', e.catatan || ''].filter(Boolean).join(' · ');
   r.querySelectorAll('input[type=radio]').forEach(i => { i.checked = i.value === e.status; });
   r.querySelectorAll('input[data-c]').forEach(i => { i.checked = !!(e.cek && e.cek[i.dataset.c]); });
@@ -1874,8 +2028,44 @@ function updRow(r, e) {
   r.dataset.status = e.status || '';
   r.dataset.s = e.status || '';
 }
+function rekapStat(list) {
+  const R = { n: list.length, st: { Dijadwalkan: 0, Tertunda: 0, Gagal: 0, Sukses: 0 }, ongkir: 0, gratis: 0, diskon: 0, km: 0, bbm: 0, lay: {}, drv: {} };
+  list.forEach(e => {
+    if (e.status in R.st) R.st[e.status]++;
+    const jalan = e.status !== 'Gagal', bayar = jalan && !e.gratis ? +e.biaya || 0 : 0;
+    R.ongkir += bayar;
+    if (e.gratis) R.gratis++;
+    if (jalan && !e.gratis && +e.biayaAwal > +e.biaya) R.diskon += +e.biayaAwal - +e.biaya;
+    if (jalan) { R.km += (+e.km || 0) * (e.pp ? 2 : 1); R.bbm += +e.bbm || 0; }
+    const l = LAY[e.layanan] || 'Lainnya', d = e.driver || 'Belum diisi';
+    (R.lay[l] = R.lay[l] || { n: 0, rp: 0 }).n++; R.lay[l].rp += bayar;
+    (R.drv[d] = R.drv[d] || { n: 0, rp: 0 }).n++; R.drv[d].rp += bayar;
+  });
+  return R;
+}
+function renderMSum(all) {
+  const box = $('#mSum');
+  box.hidden = LOG.view !== 'bulan';
+  if (box.hidden) return;
+  const R = rekapStat(all);
+  const tb = o => Object.entries(o).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<tr><td>${escH(k)}</td><td class="num">${v.n} × · ${rp(v.rp)}</td></tr>`).join('') || '<tr><td>Belum ada data</td><td></td></tr>';
+  box.innerHTML = `<div class="mst">
+    <div class="hl"><small>Total perjalanan</small><b class="num">${R.n}</b></div>
+    <div><small>Sukses · Tertunda · Gagal</small><b class="num">${R.st.Sukses} · ${R.st.Tertunda} · ${R.st.Gagal}</b></div>
+    <div class="hl"><small>Total ongkir masuk</small><b class="num">${rp(R.ongkir)}</b></div>
+    <div><small>Jarak tempuh (PP dihitung 2×)</small><b class="num">${kmT(R.km)} km</b></div>
+    <div><small>Perjalanan gratis</small><b class="num">${R.gratis}</b></div>
+    <div><small>Total diskon / pembulatan</small><b class="num">${rp(R.diskon)}</b></div>
+    <div><small>Ganti BBM mobil pribadi</small><b class="num">${rp(R.bbm)}</b></div>
+    <div><small>Dijadwalkan (belum jalan)</small><b class="num">${R.st.Dijadwalkan}</b></div>
+  </div>
+  <div class="mbd"><div><h4>Per layanan</h4><table><tbody>${tb(R.lay)}</tbody></table></div><div><h4>Per driver</h4><table><tbody>${tb(R.drv)}</tbody></table></div></div>`;
+}
 function renderLog() {
-  const iso = LOG.date, all = entriesFor(iso), box = $('#logList');
+  const iso = curKey(), all = curEntries(), box = $('#logList'), bulan = LOG.view === 'bulan';
+  renderMSum(all);
+  $('#sRpL').textContent = bulan ? `Total ongkir ${blnTxt(iso)}, selain yang gagal` : 'Total ongkir hari ini, selain yang gagal';
+  $('#btnRekap span').textContent = bulan ? 'Salin rekap bulanan' : 'Salin rekap untuk admin';
   $('#logSrc').textContent = srcText();
   const cnt = { semua: all.length, Dijadwalkan: 0, Sukses: 0, Tertunda: 0, Gagal: 0 }; let ongkir = 0;
   all.forEach(e => { if (e.status in cnt) cnt[e.status]++; if (e.status !== 'Gagal' && !e.gratis) ongkir += +e.biaya || 0; });
@@ -1883,6 +2073,7 @@ function renderLog() {
   $('#filt .gg').classList.toggle('on', cnt.Gagal > 0);
   const sr0 = parseRp($('#sRp').textContent); if (sr0 !== ongkir) countTo($('#sRp'), sr0, ongkir);
   setOff($('#btnRekap'), !all.length);
+  setOff($('#btnPdf'), !all.length);
   const a = $('#btnRekapWa');
   a.href = all.length ? waLink('', msgRekap(all, iso)) : '#';
   setOff(a, !all.length);
@@ -1890,14 +2081,23 @@ function renderLog() {
   if (!list.length) {
     box.querySelectorAll('.lrow').forEach(n => n.remove());
     if (LOG.loading && !all.length) box.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><p class="sr">Memuat log…</p>';
-    else if (all.length) box.innerHTML = `<div class="empty"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><h3>Tidak ada entri berstatus ${escH(LOG.filter)}</h3><p>Ada ${all.length} perjalanan lain di tanggal ini.</p><button type="button" class="btn sec sm" data-allf>Tampilkan semua status</button></div>`;
-    else box.innerHTML = `<div class="empty"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><h3>Belum ada perjalanan di ${hariTgl(iso)}</h3><p>Setiap antar jemput yang dicatat di sini langsung jadi rekap harian untuk admin.</p><a class="btn sec sm" href="#hitung">Hitung perjalanan baru</a></div>`;
+    else if (all.length) box.innerHTML = `<div class="empty"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><h3>Tidak ada entri berstatus ${escH(LOG.filter)}</h3><p>Ada ${all.length} perjalanan lain di ${bulan ? 'bulan' : 'tanggal'} ini.</p><button type="button" class="btn sec sm" data-allf>Tampilkan semua status</button></div>`;
+    else box.innerHTML = `<div class="empty"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><h3>Belum ada perjalanan di ${bulan ? blnTxt(iso) : hariTgl(iso)}</h3><p>Setiap antar jemput yang dicatat di sini langsung jadi rekap harian untuk admin.</p><a class="btn sec sm" href="#hitung">Hitung perjalanan baru</a></div>`;
     return;
   }
-  box.querySelectorAll('.skel,.empty,p.sr').forEach(n => n.remove());
+  box.querySelectorAll('.skel,.empty,p.sr,.dayh').forEach(n => n.remove());
   const have = new Map([...box.querySelectorAll('.lrow')].map(r => [r.dataset.id, r]));
-  let prev = null;
+  let prev = null, hari = '';
+  const perHari = {};
+  if (bulan) list.forEach(e => { const k = e.tanggal; (perHari[k] = perHari[k] || { n: 0, rp: 0 }).n++; if (e.status !== 'Gagal' && !e.gratis) perHari[k].rp += +e.biaya || 0; });
   list.forEach(e => {
+    if (bulan && e.tanggal !== hari) {
+      hari = e.tanggal;
+      const h = document.createElement('h3'); h.className = 'dayh';
+      h.innerHTML = `<span></span><small class="num"></small>`;
+      h.firstChild.textContent = hariTgl(hari); h.lastChild.textContent = `${perHari[hari].n} perjalanan · ${rp(perHari[hari].rp)}`;
+      box.insertBefore(h, prev ? prev.nextElementSibling : box.firstElementChild); prev = h;
+    }
     let r = have.get(e.id);
     if (r) have.delete(e.id); else r = rowEl(e);
     updRow(r, e);
@@ -1908,14 +2108,17 @@ function renderLog() {
   have.forEach(r => r.remove());
 }
 function msgRekap(list, iso) {
-  const L = [`*LOG PENGIRIMAN — ${toko()}*`, hariTgl(iso), ''];
-  const st = { Sukses: 0, Tertunda: 0, Gagal: 0, Dijadwalkan: 0 }; let ongkir = 0;
+  const bulan = iso.length === 7;
+  const L = [`*${bulan ? 'REKAP BULANAN' : 'LOG PENGIRIMAN'} — ${toko()}*`, bulan ? blnTxt(iso) : hariTgl(iso), ''];
+  const st = { Sukses: 0, Tertunda: 0, Gagal: 0, Dijadwalkan: 0 }; let ongkir = 0, hari = '';
   list.forEach((e, i) => {
+    if (bulan && e.tanggal !== hari) { hari = e.tanggal; L.push(`_${hariTgl(hari)}_`); }
     st[e.status] = (st[e.status] || 0) + 1;
     if (e.status !== 'Gagal' && !e.gratis) ongkir += +e.biaya || 0;
     L.push(`${i + 1}. ${e.jam || '--.--'} · ${e.customer || '-'} (${LAY[e.layanan] || '-'})`,
       `   Driver : ${e.driver || '-'} · Nominal : ${e.nominal ? rp(e.nominal) : '-'} · Ongkir : ${e.gratis ? 'Gratis' : rp(e.biaya || 0)} · Status : *${e.status || '-'}*`);
   });
+  if (bulan) { const R = rekapStat(list); L.push('', `Jarak tempuh : ${kmT(R.km)} km · Gratis : ${R.gratis} · Diskon : ${rp(R.diskon)} · Ganti BBM : ${rp(R.bbm)}`); }
   L.push('', `*Total :* ${list.length} perjalanan · Sukses ${st.Sukses} · Tertunda ${st.Tertunda} · Gagal ${st.Gagal}${st.Dijadwalkan ? ` · Dijadwalkan ${st.Dijadwalkan}` : ''} · Ongkir ${rp(ongkir)}`);
   return L.join('\n');
 }
@@ -1937,17 +2140,59 @@ $('#logList').addEventListener('click', ev => {
 });
 $('#delYes').addEventListener('click', async () => { const e = delTarget; closeDlg($('#dDel')); if (e) await delEntry(e); });
 function setLogDate(iso) { LOG.date = iso; $('#logDate').value = iso; reloadLog(); }
+function setLogMonth(ym) { LOG.month = ym; $('#logMonth').value = ym; reloadLog(); }
+function setLogView(v) {
+  LOG.view = v === 'bulan' ? 'bulan' : 'hari';
+  $('#navHari').hidden = LOG.view !== 'hari'; $('#navBulan').hidden = LOG.view !== 'bulan';
+  const r = document.querySelector(`input[name=lv][value=${LOG.view}]`); if (r) r.checked = true;
+  if (LOG.view === 'bulan' && LOG.month !== LOG.date.slice(0, 7) && !$('#logMonth').value) LOG.month = LOG.date.slice(0, 7);
+  $('#logMonth').value = LOG.month;
+  lsSet('ajs.logView', LOG.view);
+  reloadLog();
+}
+$('#lvSeg').addEventListener('change', e => { if (e.target.name === 'lv') setLogView(e.target.value); });
+$('#logMonth').addEventListener('change', e => { if (/^\d{4}-\d{2}$/.test(e.target.value)) setLogMonth(e.target.value); });
+const geserBln = n => { const [y, m] = LOG.month.split('-').map(Number), d = new Date(y, m - 1 + n, 1); setLogMonth(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`); };
+$('#mPrev').addEventListener('click', () => geserBln(-1));
+$('#mNext').addEventListener('click', () => geserBln(1));
+
+/* ===== cetak / simpan PDF ===== */
+function buildPrint(list, key) {
+  const bulan = key.length === 7, R = rekapStat(list), cab = CFG.cabang[S.cabang] || CFG.cabang.KRA;
+  const logo = document.querySelector('.logo').outerHTML.replace('class="logo"', 'class="plogo"');
+  const tb = o => Object.entries(o).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<tr><td>${escH(k)}</td><td class="r">${v.n}</td><td class="r">${rp(v.rp)}</td></tr>`).join('');
+  const rows = list.map((e, i) => `<tr><td class="r">${i + 1}</td><td class="nw">${bulan ? escH(String(e.tanggal).slice(8, 10) + '/' + String(e.tanggal).slice(5, 7)) + ' · ' : ''}${escH(e.jam || '')}</td><td>${escH(e.customer || '-')}</td><td>${escH(LAY[e.layanan] || '-')}</td><td>${escH(e.driver || '-')}</td><td>${escH((CFG.kendaraan[e.kendaraan] || {}).nama || '-')}</td><td class="r">${kmT(e.km || 0)}${e.pp ? ' PP' : ''}</td><td class="r">${e.gratis ? 'Gratis' : rp(e.biaya || 0)}</td><td>${escH(e.penyesuaian || '')}</td><td>${escH(e.status || '-')}</td></tr>`).join('');
+  const now = new Date();
+  $('#printArea').innerHTML = `<div class="pr-h">${logo}<div><h1>Laporan Antar Jemput Service</h1><p>Internasional Komputer · ${escH(cab.nama)} · Be The Best Service</p></div></div>
+  <div class="pr-meta"><span><b>Periode:</b> ${bulan ? blnTxt(key) : hariTgl(key)}</span><span>Dicetak ${hariTgl(ymd(now))} ${pad(now.getHours())}.${pad(now.getMinutes())}</span></div>
+  <div class="pr-s"><div><small>Total perjalanan</small><b>${R.n}</b></div><div><small>Sukses / Tertunda / Gagal</small><b>${R.st.Sukses} / ${R.st.Tertunda} / ${R.st.Gagal}</b></div><div><small>Total ongkir masuk</small><b>${rp(R.ongkir)}</b></div><div><small>Jarak tempuh</small><b>${kmT(R.km)} km</b></div>
+  <div><small>Perjalanan gratis</small><b>${R.gratis}</b></div><div><small>Total diskon / pembulatan</small><b>${rp(R.diskon)}</b></div><div><small>Ganti BBM</small><b>${rp(R.bbm)}</b></div><div><small>Dijadwalkan</small><b>${R.st.Dijadwalkan}</b></div></div>
+  <div class="pr-2"><table><thead><tr><th>Layanan</th><th class="r">Jumlah</th><th class="r">Ongkir</th></tr></thead><tbody>${tb(R.lay)}</tbody></table><table><thead><tr><th>Driver</th><th class="r">Jumlah</th><th class="r">Ongkir</th></tr></thead><tbody>${tb(R.drv)}</tbody></table></div>
+  <h2>Rincian perjalanan</h2>
+  <table><thead><tr><th class="r">No</th><th>${bulan ? 'Tanggal & jam' : 'Jam'}</th><th>Customer</th><th>Layanan</th><th>Driver</th><th>Kendaraan</th><th class="r">Km</th><th class="r">Ongkir</th><th>Penyesuaian</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="pr-tt"><div>Dibuat oleh (Admin)</div><div>Mengetahui (Manager)</div></div>
+  <p class="pr-f">AJS v${CFG.versi} · ${escH(location.hostname)}</p>`;
+  $('#printArea').querySelectorAll('.plogo').forEach(n => { n.style.width = '44px'; n.style.height = '44px'; });
+}
+$('#btnPdf').addEventListener('click', () => {
+  const all = curEntries();
+  if (!all.length) { toast('Belum ada entri untuk dicetak.'); return; }
+  if (/claude/i.test(location.hostname)) { toast('Cetak PDF dibuka di versi web: sagacorp-id.github.io/ajs-interkra'); return; }
+  buildPrint(all, curKey());
+  toast('Pilih "Simpan sebagai PDF" di jendela cetak untuk menyimpan file.');
+  setTimeout(() => window.print(), 300);
+});
 $('#logDate').addEventListener('change', e => { if (e.target.value) setLogDate(e.target.value); });
 $('#dPrev').addEventListener('click', () => { const d = fromYmd(LOG.date); d.setDate(d.getDate() - 1); setLogDate(ymd(d)); });
 $('#dNext').addEventListener('click', () => { const d = fromYmd(LOG.date); d.setDate(d.getDate() + 1); setLogDate(ymd(d)); });
 $('#btnRekap').addEventListener('click', () => {
-  const all = entriesFor(LOG.date);
-  if (!all.length) { toast('Belum ada entri untuk direkap di tanggal ini.'); return; }
-  copyText(msgRekap(all, LOG.date), { btn: $('#btnRekap') });
+  const all = curEntries();
+  if (!all.length) { toast('Belum ada entri untuk direkap.'); return; }
+  copyText(msgRekap(all, curKey()), { btn: $('#btnRekap') });
 });
 $('#btnRekapWa').addEventListener('click', e => { if ($('#btnRekapWa').classList.contains('off')) { e.preventDefault(); toast('Belum ada entri untuk direkap di tanggal ini.'); } });
 addEventListener('claude:export', ev => {
-  const rows = entriesFor(LOG.date).map(e => ({ Tanggal: e.tanggal, Jam: e.jam, Customer: e.customer, Layanan: LAY[e.layanan], Driver: e.driver, Kendaraan: (CFG.kendaraan[e.kendaraan] || {}).nama || '', 'Jarak (km)': e.km, Ongkir: e.gratis ? 'Gratis' : rp(e.biaya || 0), Nominal: e.nominal ? rp(e.nominal) : '', Status: e.status, Disetujui: e.disetujui ? 'Ya' : 'Tidak' }));
+  const rows = curEntries().map(e => ({ Tanggal: e.tanggal, Jam: e.jam, Customer: e.customer, Layanan: LAY[e.layanan], Driver: e.driver, Kendaraan: (CFG.kendaraan[e.kendaraan] || {}).nama || '', 'Jarak (km)': e.km, Ongkir: e.gratis ? 'Gratis' : rp(e.biaya || 0), Nominal: e.nominal ? rp(e.nominal) : '', Status: e.status, Disetujui: e.disetujui ? 'Ya' : 'Tidak' }));
   if (ev.detail && ev.detail.setRows) ev.detail.setRows('#logList', rows);
 });
 
@@ -2004,7 +2249,7 @@ $('#fLog').addEventListener('submit', async ev => {
   const jam = jamEdited && $('#lgJam').value ? $('#lgJam').value.replace(':', '.') : jamNow();
   const e = {
     id: uid(), tanggal: J.iso, jam, cabang: S.cabang, layanan: S.layanan, customer: cust, driver: drv, kendaraan: S.kendaraan,
-    km: R.kmR, pp: R.trip === 2, biaya: R.biaya, gratis: R.gratis, nominal: parseRp($('#lgNom').value),
+    km: R.kmR, pp: R.trip === 2, biaya: R.biaya, biayaAwal: R.awal, penyesuaian: R.adjTxt || '', alamat: String(S.alamat || '').trim(), gratis: R.gratis, nominal: parseRp($('#lgNom').value),
     status: (document.querySelector('input[name=lgStatus]:checked') || {}).value || 'Dijadwalkan',
     disetujui: R.gratis ? true : setuju, cek: { barang: false, bukti: false, lapor: false }, catatan: $('#lgCat').value.trim(),
     bbm: R.bbm && R.bbm.ganti ? R.bbm.rp : 0, bbmJenis: S.bbmP, tujuan: isAuto() ? S.lokNama : '', rute: isAuto() ? `${S.ruteNama} · ${S.km} km` : '',
@@ -2150,6 +2395,7 @@ $('#btnLook').addEventListener('click', () => { syncLook(); syncSw(); openDlg($(
 
 /* ===== versi & riwayat perbaikan ===== */
 const VERSI = [
+  { v: '1.7', t: '23 Desember 2026', baru: ['Diskon, pembulatan, atau harga kesepakatan (opsional). Harga normal tetap terlihat dicoret dan tercatat di log.', 'Log bisa dilihat per bulan: ringkasan total perjalanan, ongkir, jarak, diskon, ganti BBM, per layanan, dan per driver.', 'Cetak / simpan PDF laporan harian atau bulanan, siap cetak A4 dengan kolom tanda tangan.', 'Sapaan dan nama customer cukup ditulis di satu kolom (contoh: Pak Dika, Bu Rina).', 'Alamat lengkap terisi otomatis dari lokasi Maps dan tetap bisa ditambah patokan.'], fix: [] },
   { v: '1.6', t: '18 Desember 2026', baru: ['Logo baru: huruf i miring dengan garis laju (kesan kurir cepat).', 'Layar pembuka baru: pin jatuh, rute tergambar dari toko, lalu ceklis.', 'Versi mandiri di GitHub Pages: bisa dipasang di layar utama Android, iPhone, dan PC dengan ikon logo, terhubung ke Google Apps Script untuk jarak otomatis dan log.', 'Shortcut desktop Windows yang langsung terbuka layar penuh (F11 untuk keluar ke jendela penuh).'], fix: ['Layar pembuka terlalu cepat hilang sebelum animasinya selesai.'] },
   { v: '1.5', t: '18 Desember 2026', baru: ['Angka biaya dan tarif ditebalkan supaya lebih tegas.', 'Halaman Ketentuan ditata ulang: kartu sejajar rapi, Kendaraan & BBM melebar, Titik toko memanjang dengan ilustrasi tiap toko.', 'Scrollbar mengikuti warna tema.'], fix: ['Rincian BBM keluar dari kotak di layar sempit.', 'Tanda "dipakai" di rincian BBM tidak mengikuti pilihan sekali jalan / pulang-pergi.'] },
   { v: '1.4', t: '18 Desember 2026', baru: ['Mode terang benar-benar terang: header, kartu hasil, dan tombol ikut cerah; mode gelap tetap gelap.', 'Bar perbandingan GoSend berwarna sesuai tema, bergaris jalan, tumbuh saat muncul, dan yang termurah berkilau.', 'Rincian BBM internal: sekali jalan dan pulang-pergi (jarak, liter, rupiah), plus anggaran yang perlu disiapkan dengan cadangan 10%.'], fix: ['Bar perbandingan abu-abu gelap dan sulit dibedakan.', 'Header gelap saat mode terang.'] },
@@ -2207,11 +2453,15 @@ function start(d) {
   if (!CFG.cabang[S.cabang]) S.cabang = 'KRA';
   if (!CFG.kendaraan[S.kendaraan]) S.kendaraan = 'beat';
   fixBbm();
+  if (S.sapaan && S.sapaan !== 'Kak' && S.nama && namaSapa().s === 'Kak' && !/^kak/i.test(S.nama)) S.nama = `${S.sapaan} ${S.nama}`; // draft lama
+  S.sapaan = 'Kak';
   if (S.jdManual && S.jadwal && S.jadwal < ymd(new Date())) { S.jdManual = false; S.jadwal = ''; }
   fillKet();
   fillForm();
   render();
   $('#logDate').value = LOG.date;
+  $('#logMonth').value = LOG.month;
+  if (lsGet('ajs.logView', 'hari') === 'bulan') { LOG.view = 'bulan'; $('#navHari').hidden = true; $('#navBulan').hidden = false; document.querySelector('input[name=lv][value=bulan]').checked = true; }
   route(false);
   if (GAS) { loadSheet(); if (String(S.lokasi || '').trim()) cariLokasi(0); } else renderLog();
   if (mqRM.matches && lsGet('ajs.anim', 'auto') !== 'on' && !lsGet('ajs.rmTip', false)) { lsSet('ajs.rmTip', true); setTimeout(() => toast('Animasi dikurangi oleh pengaturan perangkat ini.', { label: 'Nyalakan', fn: () => { lsSet('ajs.anim', 'on'); applyRM(); } }), 1200); }
