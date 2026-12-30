@@ -216,6 +216,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 <symbol id="i-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
 <symbol id="i-store" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
 <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 4.6 9.9 2.4a2 2 0 0 0-1.8 0L3.6 4.7A1 1 0 0 0 3 5.6v14a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.2a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9v-14a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0Z"/><path d="M15 5.8v15"/><path d="M9 2.8v15"/></symbol>
@@ -798,7 +800,19 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .lst input:focus-visible+span{outline:3px solid var(--bink);outline-offset:2px}
 .lck label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:500;cursor:pointer}
 .lck input{width:20px;height:20px;margin:0;accent-color:var(--blue)}
+.lact{display:flex;flex-direction:column;gap:6px;align-self:start}
+.lact .btn{justify-content:flex-start}
+@media (max-width:767.98px){.lact{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.lact .btn{flex:1 1 0;justify-content:center}}
 .lrow .del{align-self:start;color:var(--mut);border-color:transparent;background:transparent}
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+.dv div{padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
+.dv .full{grid-column:1/-1}
+.dv dt{font-size:12px;color:var(--mut);font-weight:500}
+.dv dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.dvh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
+.dvh b{font-size:28px;font-weight:800;background-image:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dvh .stp{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--c);color:var(--on)}
+@media (max-width:479.98px){.dv{grid-template-columns:minmax(0,1fr)}}
 @media (hover:hover){.lrow .del:hover{color:var(--rink);border-color:var(--rink)}}
 .skel{position:relative;height:88px;border-top:1px solid var(--line)}
 .skel:first-child{border-top:0}
@@ -1163,6 +1177,43 @@ dialog.vdlg.closing{animation:dOut var(--m2) var(--ei) forwards}
   </form>
 </dialog>
 
+<dialog id="dView" class="sheet" aria-labelledby="dViewT">
+  <div class="dh"><h2 id="dViewT">Detail perjalanan</h2><button type="button" class="ib tip ghost" data-close aria-label="Tutup panel" data-tip="Tutup · Esc" data-tipalign="end" data-tippos="below"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db"><div class="dvh" id="dvHead"></div><dl class="dv" id="dvList"></dl></div>
+  <div class="df">
+    <button type="button" class="btn sec" id="dvWa"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Salin detail</span></button>
+    <button type="button" class="btn pri" id="dvEdit"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span>Edit entri ini</span></button>
+  </div>
+</dialog>
+
+<dialog id="dEdit" class="sheet" aria-labelledby="dEditT">
+  <form id="fEdit" novalidate>
+  <div class="dh"><h2 id="dEditT">Edit entri log</h2><button type="button" class="ib tip ghost" data-close aria-label="Tutup panel" data-tip="Tutup · Esc" data-tipalign="end" data-tippos="below"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <p class="sum" id="edSum"></p>
+    <div class="dgrid">
+      <div><label class="lb" for="edTgl">Tanggal</label><input id="edTgl" type="date" aria-describedby="eTgl"><p class="err" id="eTgl" hidden>Tanggal belum diisi.</p></div>
+      <div><label class="lb" for="edJam">Jam</label><input id="edJam" type="time"></div>
+      <div><label class="lb" for="edCust">Nama customer <small>wajib</small></label><input id="edCust" autocomplete="off" aria-describedby="eEdCust"><p class="err" id="eEdCust" hidden>Isi nama customer.</p></div>
+      <div><label class="lb" for="edDrv">Nama driver <small>wajib</small></label><input id="edDrv" list="drvList" autocomplete="off" aria-describedby="eEdDrv"><p class="err" id="eEdDrv" hidden>Isi nama driver.</p></div>
+      <div class="full"><label class="lb" for="edAlamat">Alamat lengkap</label><textarea id="edAlamat" rows="2"></textarea></div>
+      <div><label class="lb" for="edKm">Jarak (km, sekali jalan)</label><input id="edKm" inputmode="decimal" aria-describedby="eEdKm"><p class="err" id="eEdKm" hidden>Isi jarak dengan angka, contoh 6,5.</p></div>
+      <div><label class="lb" for="edBiaya">Biaya dibayar</label><div class="rpw"><span aria-hidden="true">Rp</span><input id="edBiaya" inputmode="numeric" placeholder="0"></div></div>
+      <div><label class="lb" for="edAdj">Keterangan harga <small>opsional</small></label><input id="edAdj" autocomplete="off" placeholder="Contoh: Diskon 10%"></div>
+      <div><label class="lb" for="edNom">Nominal transaksi <small>opsional</small></label><div class="rpw"><span aria-hidden="true">Rp</span><input id="edNom" inputmode="numeric" placeholder="0"></div></div>
+      <fieldset class="full"><legend>Status</legend><div class="segs stc" id="edStat"></div></fieldset>
+      <div class="full"><label class="chk"><input type="checkbox" id="edSetuju">Biaya sudah disampaikan dan disetujui customer</label></div>
+      <div class="full"><label class="lb" for="edCat">Catatan <small>opsional</small></label><input id="edCat" autocomplete="off"></div>
+    </div>
+    <p class="hint" id="edInfo"></p>
+  </div>
+  <div class="df">
+    <button type="button" class="btn sec no" data-close data-bye><svg class="i xi" aria-hidden="true"><use href="#i-x"/></svg><span>Batal</span></button>
+    <button type="submit" class="btn pri" id="edSave"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Simpan perubahan</span></button>
+  </div>
+  </form>
+</dialog>
+
 <dialog id="dDel" class="confirm" aria-labelledby="dDelT" aria-describedby="dDelD">
   <div class="dh"><h2 id="dDelT">Hapus entri log?</h2></div>
   <div class="db"><p id="dDelD"></p></div>
@@ -1181,7 +1232,7 @@ dialog.vdlg.closing{animation:dOut var(--m2) var(--ei) forwards}
 
 /* ===== KONFIGURASI (satu sumber angka untuk semua staf) ===== */
 const CFG = {
-  versi: '1.7',
+  versi: '1.8',
   webUrl: 'https://sagacorp-id.github.io/ajs-interkra/', // isi dengan URL /exec versi web Apps Script agar tombol "Buka versi web" muncul di pratinjau
   tarifPerKm: 5000,
   cadanganBbm: 0.1, // cadangan anggaran BBM untuk macet / putar balik (10%)
@@ -2012,7 +2063,11 @@ function rowEl(e) {
     <fieldset class="lck"><legend class="sr">Checklist driver</legend><label><input type="checkbox" data-c="barang">Barang dicek</label><label><input type="checkbox" data-c="bukti">Bukti terima</label><label><input type="checkbox" data-c="lapor">Lapor admin</label></fieldset>
    </div>
   </div>
-  <button type="button" class="btn sm sec del" data-del><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Hapus</button>`;
+  <div class="lact">
+   <button type="button" class="btn sm sec" data-see><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Lihat</button>
+   <button type="button" class="btn sm sec" data-edit><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
+   <button type="button" class="btn sm sec del" data-del><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Hapus</button>
+  </div>`;
   return r;
 }
 function updRow(r, e) {
@@ -2024,7 +2079,10 @@ function updRow(r, e) {
   r.querySelector('[data-f=l3]').textContent = [e.nominal ? 'Nominal ' + rp(e.nominal) : '', e.gratis ? '' : (e.disetujui ? 'Biaya disetujui customer' : 'Biaya belum dikonfirmasi'), e.bbm ? 'Ganti BBM ' + rp(e.bbm) : '', e.src === 'lokal' && LOG.mode !== 'lokal' ? 'Tersimpan di perangkat ini' : '', e.catatan || ''].filter(Boolean).join(' · ');
   r.querySelectorAll('input[type=radio]').forEach(i => { i.checked = i.value === e.status; });
   r.querySelectorAll('input[data-c]').forEach(i => { i.checked = !!(e.cek && e.cek[i.dataset.c]); });
-  r.querySelector('.del').setAttribute('aria-label', `Hapus entri ${e.customer || 'tanpa nama'} pukul ${e.jam || ''}`);
+  const who = `${e.customer || 'tanpa nama'} pukul ${e.jam || ''}`;
+  r.querySelector('.del').setAttribute('aria-label', `Hapus entri ${who}`);
+  r.querySelector("[data-see]").setAttribute('aria-label', `Lihat detail ${who}`);
+  r.querySelector('[data-edit]').setAttribute('aria-label', `Edit entri ${who}`);
   r.dataset.status = e.status || '';
   r.dataset.s = e.status || '';
 }
@@ -2132,11 +2190,99 @@ $('#logList').addEventListener('change', ev => {
 let delTarget = null;
 $('#logList').addEventListener('click', ev => {
   if (ev.target.closest('[data-allf]')) { LOG.filter = 'semua'; document.querySelector('input[name=fst][value=semua]').checked = true; renderLog(); return; }
+  const vb = ev.target.closest("[data-see]"), eb = ev.target.closest('[data-edit]');
+  if (vb) { openView(vb.closest('.lrow')._e); return; }
+  if (eb) { openEdit(eb.closest('.lrow')._e); return; }
   const b = ev.target.closest('[data-del]'); if (!b) return;
   const e = b.closest('.lrow')._e; delTarget = e;
   $('#dDelT').textContent = `Hapus log ${e.customer || 'tanpa nama'} pukul ${e.jam || '-'}?`;
   $('#dDelD').textContent = `Entri ${LAY[e.layanan] || ''} tanggal ${hariTgl(e.tanggal)} akan dihapus dari log. Tindakan ini tidak bisa dibatalkan.`;
   openDlg($('#dDel'));
+});
+/* ===== lihat & edit entri log ===== */
+let viewE = null, editE = null;
+function detailRows(e) {
+  const veh = CFG.kendaraan[e.kendaraan], cab = CFG.cabang[e.cabang];
+  return [
+    ['Tanggal & jam', `${hariTgl(e.tanggal)} · ${e.jam || '-'}`], ['Layanan', LAY[e.layanan] || '-'],
+    ['Customer', e.customer || '-'], ['Driver', e.driver || '-'],
+    ['Alamat', e.alamat || '-', 1], ['Tujuan (Maps)', e.tujuan || '-', 1],
+    ['Berangkat dari', cab ? 'Toko ' + cab.nama : (e.cabang || '-')], ['Kendaraan', veh ? veh.nama + (e.bbmJenis ? ` · ${CFG.bbmNama[e.bbmJenis] || e.bbmJenis}` : '') : '-'],
+    ['Jarak', e.km ? `${kmT(e.km)} km${e.pp ? ' · pulang-pergi' : ' · sekali jalan'}` : '-'], ['Rute', e.rute || '-'],
+    ['Biaya dibayar', e.gratis ? 'Gratis' : rp(e.biaya || 0)], ['Harga normal', e.gratis ? '-' : rp(e.biayaAwal || e.biaya || 0)],
+    ['Keterangan harga', e.penyesuaian || '-'], ['Nominal transaksi', e.nominal ? rp(e.nominal) : '-'],
+    ['Ganti BBM', e.bbm ? rp(e.bbm) : '-'], ['Persetujuan biaya', e.gratis ? 'Tidak perlu (gratis)' : e.disetujui ? 'Sudah disetujui' : 'Belum dikonfirmasi'],
+    ['Checklist driver', ['barang', 'bukti', 'lapor'].map(k => `${{ barang: 'Barang dicek', bukti: 'Bukti terima', lapor: 'Lapor admin' }[k]} ${e.cek && e.cek[k] ? '✓' : '–'}`).join(' · '), 1],
+    ['Catatan', e.catatan || '-', 1],
+    ['Disimpan', e.src === 'lokal' ? 'Perangkat ini' : e.src === 'sheet' ? 'Google Sheet' : 'Log bersama'], ['Dibuat', e.dibuat ? new Date(e.dibuat).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-']
+  ];
+}
+function openView(e) {
+  viewE = e;
+  $('#dViewT').textContent = `Detail · ${e.customer || 'Tanpa nama'}`;
+  $('#dvHead').innerHTML = `<b class="num"></b><span class="stp" data-s="${escH(e.status || '')}"></span>`;
+  $('#dvHead b').textContent = e.gratis ? 'Gratis' : rp(e.biaya || 0);
+  $('#dvHead .stp').textContent = e.status || '-';
+  $('#dvList').innerHTML = detailRows(e).map(([k, , f]) => `<div${f ? ' class="full"' : ''}><dt>${escH(k)}</dt><dd></dd></div>`).join('');
+  $('#dvList').querySelectorAll('dd').forEach((dd, i) => { dd.textContent = detailRows(e)[i][1]; });
+  openDlg($('#dView'));
+}
+$('#dvEdit').addEventListener('click', () => { const e = viewE; closeDlg($('#dView')); if (e) setTimeout(() => openEdit(e), 160); });
+$('#dvWa').addEventListener('click', () => { if (viewE) copyText([`*Detail perjalanan — ${toko()}*`, ...detailRows(viewE).map(([k, v]) => `${k} : ${v}`), `Status : ${viewE.status || '-'}`].join('\n'), { btn: $('#dvWa') }); });
+$('#edStat').innerHTML = STAT.map(s => `<label data-s="${s}"><input type="radio" name="edStatus" value="${s}"><span>${s}</span></label>`).join('');
+function openEdit(e) {
+  editE = e;
+  $('#edSum').textContent = `${LAY[e.layanan] || ''} · dibuat ${hariTgl(e.tanggal)} ${e.jam || ''}`;
+  $('#edTgl').value = e.tanggal || ''; $('#edJam').value = String(e.jam || '').replace('.', ':');
+  $('#edCust').value = e.customer || ''; $('#edDrv').value = e.driver || '';
+  $('#edAlamat').value = e.alamat || ''; $('#edKm').value = e.km ? kmT(e.km) : '';
+  $('#edBiaya').value = e.gratis ? '0' : (+e.biaya || 0).toLocaleString('id-ID');
+  $('#edAdj').value = e.penyesuaian || ''; $('#edNom').value = e.nominal ? (+e.nominal).toLocaleString('id-ID') : '';
+  $('#edSetuju').checked = !!e.disetujui; $('#edCat').value = e.catatan || '';
+  const r = document.querySelector(`input[name=edStatus][value="${e.status || 'Dijadwalkan'}"]`); if (r) r.checked = true;
+  $('#edInfo').textContent = e.biayaAwal && !e.gratis ? `Harga normal saat disimpan: ${rp(e.biayaAwal)}.` : '';
+  [['edTgl', 'eTgl'], ['edCust', 'eEdCust'], ['edDrv', 'eEdDrv'], ['edKm', 'eEdKm']].forEach(([i, x]) => fieldErr(i, x, false));
+  const drv = lsGet('ajs.driver.v1', []); $('#drvList').innerHTML = drv.map(n => `<option value="${escH(n)}"></option>`).join('');
+  openDlg($('#dEdit'));
+  $('#edCust').focus();
+}
+['edBiaya', 'edNom'].forEach(id => $('#' + id).addEventListener('input', ev => { const n = parseRp(ev.target.value); const v = n ? n.toLocaleString('id-ID') : (ev.target.value.trim() === '0' ? '0' : ''); if (ev.target.value !== v) ev.target.value = v; }));
+let edSaving = false;
+$('#fEdit').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (edSaving || !editE) return;
+  const e = editE, tgl = $('#edTgl').value, cust = $('#edCust').value.trim(), drv = $('#edDrv').value.trim();
+  const kmS = $('#edKm').value.trim(), km = kmS ? parseFloat(kmS.replace(/\./g, '').replace(',', '.')) : 0;
+  const bad = [];
+  if (fieldErr('edTgl', 'eTgl', !/^\d{4}-\d{2}-\d{2}$/.test(tgl))) bad.push('edTgl');
+  if (fieldErr('edCust', 'eEdCust', !cust)) bad.push('edCust');
+  if (fieldErr('edDrv', 'eEdDrv', !drv)) bad.push('edDrv');
+  if (fieldErr('edKm', 'eEdKm', kmS && !(km >= 0))) bad.push('edKm');
+  if (bad.length) { $('#' + bad[0]).focus(); return; }
+  if (e.src === 'db' && tgl.slice(0, 7) !== String(e.tanggal).slice(0, 7)) { toast('Di log bersama, tanggal hanya bisa dipindah dalam bulan yang sama.'); $('#edTgl').focus(); return; }
+  const biaya = parseRp($('#edBiaya').value);
+  const all = {
+    tanggal: tgl, jam: ($('#edJam').value || String(e.jam || '')).replace(':', '.'), customer: cust, driver: drv,
+    alamat: $('#edAlamat').value.trim(), km: Math.round(km * 10) / 10, biaya, gratis: biaya === 0 && !!e.gratis,
+    penyesuaian: $('#edAdj').value.trim(), nominal: parseRp($('#edNom').value),
+    status: (document.querySelector('input[name=edStatus]:checked') || {}).value || e.status,
+    disetujui: $('#edSetuju').checked, catatan: $('#edCat').value.trim()
+  };
+  if (biaya !== +e.biaya && !all.penyesuaian && !e.gratis) all.penyesuaian = 'Diubah manual';
+  if (!e.biayaAwal) all.biayaAwal = +e.biaya || 0;
+  const patch = {};
+  Object.keys(all).forEach(k => { if (String(all[k]) !== String(e[k] === undefined ? '' : e[k])) patch[k] = all[k]; });
+  if (!Object.keys(patch).length) { closeDlg($('#dEdit')); toast('Tidak ada perubahan.'); return; }
+  edSaving = true;
+  const btn = $('#edSave');
+  btn.setAttribute('aria-busy', 'true');
+  await patchEntry(e, patch);
+  btn.removeAttribute('aria-busy');
+  const okP = flashOk(btn, 'Tersimpan', 900);
+  await new Promise(r => setTimeout(r, RM.matches ? 0 : 650));
+  closeDlg($('#dEdit'));
+  okP.then(() => { edSaving = false; });
+  toast(`Entri ${cust} diperbarui.`);
 });
 $('#delYes').addEventListener('click', async () => { const e = delTarget; closeDlg($('#dDel')); if (e) await delEntry(e); });
 function setLogDate(iso) { LOG.date = iso; $('#logDate').value = iso; reloadLog(); }
@@ -2395,6 +2541,7 @@ $('#btnLook').addEventListener('click', () => { syncLook(); syncSw(); openDlg($(
 
 /* ===== versi & riwayat perbaikan ===== */
 const VERSI = [
+  { v: '1.8', t: '30 Desember 2026', baru: ['Tombol Lihat di setiap entri log: semua detail perjalanan (alamat, rute, harga normal & keterangan harga, checklist driver, catatan), bisa disalin.', 'Tombol Edit: ubah tanggal, jam, customer, driver, alamat, jarak, biaya, keterangan harga, nominal, status, persetujuan, dan catatan.'], fix: [] },
   { v: '1.7', t: '23 Desember 2026', baru: ['Diskon, pembulatan, atau harga kesepakatan (opsional). Harga normal tetap terlihat dicoret dan tercatat di log.', 'Log bisa dilihat per bulan: ringkasan total perjalanan, ongkir, jarak, diskon, ganti BBM, per layanan, dan per driver.', 'Cetak / simpan PDF laporan harian atau bulanan, siap cetak A4 dengan kolom tanda tangan.', 'Sapaan dan nama customer cukup ditulis di satu kolom (contoh: Pak Dika, Bu Rina).', 'Alamat lengkap terisi otomatis dari lokasi Maps dan tetap bisa ditambah patokan.'], fix: [] },
   { v: '1.6', t: '18 Desember 2026', baru: ['Logo baru: huruf i miring dengan garis laju (kesan kurir cepat).', 'Layar pembuka baru: pin jatuh, rute tergambar dari toko, lalu ceklis.', 'Versi mandiri di GitHub Pages: bisa dipasang di layar utama Android, iPhone, dan PC dengan ikon logo, terhubung ke Google Apps Script untuk jarak otomatis dan log.', 'Shortcut desktop Windows yang langsung terbuka layar penuh (F11 untuk keluar ke jendela penuh).'], fix: ['Layar pembuka terlalu cepat hilang sebelum animasinya selesai.'] },
   { v: '1.5', t: '18 Desember 2026', baru: ['Angka biaya dan tarif ditebalkan supaya lebih tegas.', 'Halaman Ketentuan ditata ulang: kartu sejajar rapi, Kendaraan & BBM melebar, Titik toko memanjang dengan ilustrasi tiap toko.', 'Scrollbar mengikuti warna tema.'], fix: ['Rincian BBM keluar dari kotak di layar sempit.', 'Tanda "dipakai" di rincian BBM tidak mengikuti pilihan sekali jalan / pulang-pergi.'] },
